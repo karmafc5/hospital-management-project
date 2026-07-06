@@ -76,123 +76,159 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
 
         <style>
 
+            :root{
+                --page-overlay:rgba(8, 20, 35, 0.60);
+                --card-background:rgba(255, 255, 255, 0.94);
+                --main-text:#102033;
+                --muted-text:#617086;
+                --input-border:#c9d4e4;
+                --primary-blue:#0b84d8;
+                --primary-blue-dark:#075f9e;
+                --error-red:#b42318;
+                --white:#ffffff;
+                --shadow:rgba(15, 23, 42, 0.28);
+            }
+
             *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+                margin:0;
+                padding:0;
+                box-sizing:border-box;
+            }
 
-        body{
-        height:100vh;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        font-family:Arial, sans-serif;
-        background:black url('https://images.unsplash.com/photo-1584982751601-97dcc096659c') center/cover no-repeat;
-        background-blend-mode:multiply;
-    }
+            body{
+                min-height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                padding:20px;
+                font-family:Arial, sans-serif;
+                background:
+                    linear-gradient(var(--page-overlay), var(--page-overlay)),
+                    url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            }
 
-    .login-box{
-    width:400px;
-    background:white;
-    padding:40px;
-    border-radius:18px;
-    box-shadow:0 12px 35px dimgray;
-    animation:fadeIn 0.7s ease;
-}
+            .login-box{
+                width:100%;
+                max-width:400px;
+                background:var(--card-background);
+                padding:40px;
+                border:1px solid rgba(255, 255, 255, 0.72);
+                border-radius:18px;
+                box-shadow:0 16px 40px var(--shadow);
+                animation:fadeIn 0.7s ease;
+            }
 
-.login-box h2{
-text-align:center;
-margin-bottom:10px;
-font-size:30px;
-color:midnightblue;
-}
+            .login-box h2{
+                text-align:center;
+                margin-bottom:10px;
+                font-size:30px;
+                color:var(--main-text);
+            }
 
-.subtitle{
-text-align:center;
-margin-bottom:25px;
-color:gray;
-font-size:15px;
-}
+            .subtitle{
+                text-align:center;
+                margin-bottom:25px;
+                color:var(--muted-text);
+                font-size:15px;
+            }
 
-.form-control{
-height:48px;
-border-radius:8px;
-margin-bottom:18px;
-font-size:16px;
-}
+            .form-control{
+                height:48px;
+                border:1px solid var(--input-border);
+                border-radius:8px;
+                margin-bottom:18px;
+                font-size:16px;
+                color:var(--main-text);
+            }
 
-.btn-login{
-width:100%;
-height:48px;
-border:none;
-border-radius:8px;
-background:dodgerblue;
-color:white;
-font-size:18px;
-transition:0.3s;
-}
+            .form-control:focus{
+                border-color:var(--primary-blue);
+                box-shadow:0 0 0 0.2rem rgba(11, 132, 216, 0.18);
+            }
 
-.btn-login:hover{
-background:royalblue;
-}
+            .btn-login{
+                width:100%;
+                height:48px;
+                border:none;
+                border-radius:8px;
+                background:var(--primary-blue);
+                color:var(--white);
+                font-size:18px;
+                transition:background 0.3s ease, transform 0.2s ease;
+            }
 
-.extra-links{
-margin-top:18px;
-text-align:center;
-}
+            .btn-login:hover{
+                background:var(--primary-blue-dark);
+                transform:translateY(-1px);
+            }
 
-.extra-links a{
-text-decoration:none;
-color:dodgerblue;
-font-size:15px;
-}
+            .extra-links{
+                margin-top:18px;
+                text-align:center;
+            }
 
-.extra-links a:hover{
-text-decoration:underline;
-}
+            .extra-links a{
+                text-decoration:none;
+                color:var(--primary-blue);
+                font-size:15px;
+                font-weight:600;
+            }
 
-.show-password{
-margin-bottom:15px;
-font-size:14px;
-}
+            .extra-links a:hover{
+                color:var(--primary-blue-dark);
+                text-decoration:underline;
+            }
 
-.popup-banner{
-position:fixed;
-top:20px;
-right:20px;
-background:crimson;
-color:white;
-padding:15px 25px;
-border-radius:10px;
-box-shadow:0 5px 15px gray;
-z-index:9999;
-animation:slideIn 0.5s ease;
-}
+            .show-password{
+                margin-bottom:15px;
+                font-size:14px;
+                color:var(--main-text);
+            }
 
-@keyframes slideIn{
-from{
-opacity:0;
-transform:translateX(100px);
-}
-to{
-opacity:1;
-transform:translateX(0);
-}
-}
+            .popup-banner{
+                position:fixed;
+                top:20px;
+                right:20px;
+                background:var(--error-red);
+                color:var(--white);
+                padding:15px 25px;
+                border-radius:10px;
+                box-shadow:0 8px 20px var(--shadow);
+                z-index:9999;
+                animation:slideIn 0.5s ease;
+            }
 
-@keyframes fadeIn{
-from{
-opacity:0;
-transform:translateY(30px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
-}
+            @keyframes slideIn{
+                from{
+                    opacity:0;
+                    transform:translateX(100px);
+                }
 
-</style>
+                to{
+                    opacity:1;
+                    transform:translateX(0);
+                }
+            }
+
+            @keyframes fadeIn{
+                from{
+                    opacity:0;
+                    transform:translateY(30px);
+                }
+
+                to{
+                    opacity:1;
+                    transform:translateY(0);
+                }
+            }
+
+            @media(max-width:480px){
+                .login-box{
+                    padding:30px 24px;
+                }
+            }
+
+        </style>
 
 </head>
 
